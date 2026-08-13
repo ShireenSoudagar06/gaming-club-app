@@ -1,0 +1,42 @@
+admin
+    [POST "/login"]
+    [POST | GET "/games"]  
+        [GET | PUT | DELETE "/games:id"]
+    [GET "/admin/members"] 
+        [GET|DELETE "admin/members/:id"]
+    [GET "/admin/collections/monthly/:month"]
+    [GET "/admin/collections/yearly/:year"]
+    [GET "/admin/transactions/date/:date"]
+
+
+player 
+    [POST "/player/login"]  ->AuthService.player_login
+    [POST "/player/signup"] -> AuthService.player_signup == create member 
+    [POST "/player/transactions"] -> 
+    [POST|GET "/player/recharges"]
+
+tables/collections
+collection:
+    id, amount, date
+members:
+    id, name, phone_number, wallet_balance, password
+
+recharges:
+    id, member_id, date, amount
+
+transactions: (games played)
+    id, member_id, date, price, players_count, amount
+
+games:
+    id, name, price, description, min_players, max_players
+
+admin:
+    id, name, password
+
+db.admins.insertMany(
+    [
+        { "name":"mahesh", "password":"1234" },
+        { "name":"nithin", "password":"1234" }
+    ]
+);    
+    

@@ -1,0 +1,39 @@
+Step 1
+1. front end 
+Designs
+    Admin 
+        Login 
+        Game - crud 
+            id name price description min players max players 
+        Members - list - delete, view
+            #   id  name  wallet 
+        Collections - 
+            Daily for the given month 
+                Date Amount 
+            Monthly for the given year
+                Month | Average Daily Collection |
+                        Date Highest Collection of Month |
+                        Total Collection 
+        Transactions
+            Games Played Today 
+                Game, Member, No of Players, Price, Amount
+    Player
+        Login 
+            Message 
+                "Welcome To Mysoure Gaming Club MGC,
+                Play smart Enjoy most"
+        Sign Up 
+            name, phone number, recharge amount, 
+            password, re-enter password  
+                <Create Account>
+        Play Game 
+            game price description <Select>
+            Number of players []
+            Amount            []    
+            <Confirm>
+        Recharge Amount 
+            Amount [] <Recharge>
+            My Recharges 
+            #   Date Amount 
+
+--- 

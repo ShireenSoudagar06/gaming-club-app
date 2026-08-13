@@ -1,0 +1,63 @@
+Step 2            
+Designs
+    Admin 
+        Login "/admin/login","/admin"
+            ui: "LoginHeader", username, 
+                password, <doLogin>
+            state:  
+                loginData{username,password}
+            page_load 
+                check 
+                    "logged in"
+                    if "as admin":
+                        goto "collections"
+                            inititally "admin games"
+                    if "as player"
+                        got "player 'play game'" page  
+                    
+                <- useEffect
+            doLogin 
+                login backend call 
+                if not logged in:
+                    prompt "Invalid username/password"
+                    return 
+                setUser
+                go to "/admin/collections/month/:current-month"
+            onTextChange
+
+            "LoginHeader"
+                brand: mcg.com -> "/admin"
+                login "/admin/login"
+        Game - crud "admin/games"
+            id name price description min players max players 
+        Members - list - delete, view
+            #   id  name  wallet 
+        Collections - 
+            Daily for the given month 
+                Date Amount 
+            Monthly for the given year
+                Month | Average Daily Collection |
+                        Date Highest Collection of Month |
+                        Total Collection 
+        Transactions
+            Games Played Today 
+                Game, Member, No of Players, Price, Amount
+    Player
+        Login 
+            Message 
+                "Welcome To Mysoure Gaming Club MGC,
+                Play smart Enjoy most"
+        Sign Up 
+            name, phone number, recharge amount, 
+            password, re-enter password  
+                <Create Account>
+        Play Game 
+            game price description <Select>
+            Number of players []
+            Amount            []    
+            <Confirm>
+        Recharge Amount 
+            Amount [] <Recharge>
+            My Recharges 
+            #   Date Amount 
+
